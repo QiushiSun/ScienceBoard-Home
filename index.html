@@ -4,15 +4,16 @@
 <head>
   <title>ScienceBoard</title>
   <link rel="icon" href="public/favicon.ico" />
-  <link rel="apple-touch-icon" href="public/favicon.ico" />
+  <link rel="apple-touch-icon" href="public/apple-touch-icon.png" />
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ScienceBoard evaluates computer-using agents in realistic scientific workflows across six domains.">
 
   <!-- Open Graph -->
   <meta property="og:url" content="https://qiushisun.github.io/ScienceBoard-Home/" />
   <meta property="og:image"
-    content="https://github.com/QiushiSun/ScienceBoard-Home/blob/gh-pages/static/img/scienceboard-cover.jpeg" />
+    content="https://qiushisun.github.io/ScienceBoard-Home/static/img/scienceboard-cover.jpeg" />
   <meta property="og:title"
     content="ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows" />
   <meta property="og:description"
@@ -20,10 +21,10 @@
 
   <!-- Twitter -->
   <meta name="color-scheme" content="light">
-  <meta name="twitter:url" content="https://x.com/qiushi_sun" />
+  <meta name="twitter:url" content="https://qiushisun.github.io/ScienceBoard-Home/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image"
-    content="https://github.com/QiushiSun/ScienceBoard-Home/blob/gh-pages/static/img/scienceboard-cover.jpeg" />
+    content="https://qiushisun.github.io/ScienceBoard-Home/static/img/scienceboard-cover.jpeg" />
   <meta name="twitter:title"
     content="ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows" />
   <meta name="twitter:description"
@@ -47,37 +48,38 @@
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-  <script defer src="./static/js/medium-zoom.min.js"></script>
-  <script defer src="./static/js/zoom.js"></script>
+  <script defer src="./static/js/page.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script defer src="./static/js/task-distribution.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
   <link rel="stylesheet" href="./static/css/supply.css">
+  <link rel="stylesheet" href="./static/css/page.css">
 </head>
 
-<body>
+<body class="scienceboard-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="header-wrapper">
-    <img src="static/img/iclr-navbar-logo-3.svg" style="height: 80px; position: absolute; top: 8px; right: 8px;">
+    <img src="static/img/iclr-navbar-logo-3.svg" class="conference-logo" alt="ICLR 2026">
     <div class="header-container" style="padding: 0; flex-direction: column;">
       <!-- z-index cannot be less than 1001 -->
       <nav class="navbar" role="navigation" style="z-index: 1001; background-color: #FFFFFF00;">
         <div class="navbar-brand">
-          <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+          <button type="button" class="navbar-burger" aria-label="Open research menu" aria-expanded="false" aria-controls="research-menu">
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
-          </a>
+          </button>
         </div>
-        <div class="navbar-menu">
+        <div class="navbar-menu" id="research-menu">
           <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
             <!-- Dropdown menu -->
-            <div class="navbar-item has-dropdown is-hoverable">
-              <a class="navbar-link" style="color: #FEAE6F">
+            <div class="navbar-item has-dropdown research-dropdown">
+              <button type="button" class="navbar-link research-toggle" aria-expanded="false" aria-controls="research-links">
                 More Research
-              </a>
-              <div class="navbar-dropdown">
+              </button>
+              <div class="navbar-dropdown" id="research-links">
                 <a class="navbar-item" href="https://os-copilot.github.io/OSReward-Home/">
                   OSReward & OS-Shepherd
                 </a>
@@ -116,58 +118,46 @@
           </div>
         </div>
       </nav>
-      <div class="header-container" id="header-container">
+      <div class="header-container hero-layout" id="header-container">
         <div class="header-content">
-          <h1 style="margin-top: 0px; "><i>ScienceBoard</i></h1>
-          <h2>Evaluating Multimodal Autonomous Agents<br>
+          <h1><i>ScienceBoard</i></h1>
+          <h2>Evaluating Multimodal Autonomous Agents
             in Realistic Scientific Workflows</h2>
-          <p>
-            Introducing ScienceBoard, a first-of-its-kind evaluation platform for multimodal agents in
-            <em><strong>scientific workflows</strong></em>.
-            ScienceBoard is characterized by the following core features:
+          <p class="hero-intro">
+            ScienceBoard evaluates whether computer-using agents can carry out real scientific workflows,
+            combining an interactive Ubuntu environment with expert-validated tasks and automated evaluators.
           </p>
 
-          <div class="icon-container">
-            <div class="icon-item">
-              <img src="./static/img/icons/visual.svg" alt="Visual Representation Icon">
-              <div><strong>Pioneering Application</strong>: ScienceBoard is the first to bring computer-using agents
-                into the domain of scientific discovery, enabling autonomous research assistants across disciplines.
-              </div>
-            </div>
-            <div class="icon-item">
-              <img src="./static/img/icons/connector.svg" alt="Connector Design Icon">
-              <div><strong>Realistic Environment</strong>: We provide a dynamic, visually grounded virtual environment
-                integrated with professional scientific software, supporting both GUI and CLI interaction in real-time
-                workflows.</div>
-            </div>
-            <div class="icon-item">
-              <img src="./static/img/icons/data.svg" alt="Instruction Tuning Data Icon">
-              <div><strong>Challenging Benchmark</strong>: A new benchmark of 169 rigorously validated tasks across 6
-                core domains is introduced, capturing real-world challenges.</div>
-            </div>
-            <div class="icon-item">
-              <img src="./static/img/icons/eval.svg" alt="Benchmarking Icon">
-              <div><strong>Comprehensive Evaluations</strong>: We presents systematic evaluations across a wide range of
-                agents powered by LLMs, VLMs, and GUI action models.</div>
-            </div>
-          </div>
+          <ul class="hero-features">
+            <li>
+              <img src="./static/img/icons/visual.svg" alt="">
+              <span><strong>Scientific software in a real desktop.</strong> Operate ChimeraX, Celestia, GRASS GIS,
+                KAlgebra, Lean, and TeXstudio through GUI and CLI actions.</span>
+            </li>
+            <li>
+              <img src="./static/img/icons/connector.svg" alt="">
+              <span><strong>Expert-validated benchmark.</strong> 169 tasks across six scientific domains cover
+                molecular analysis, spatial reasoning, formal proofs, and scientific documents, each with an automated evaluator.</span>
+            </li>
+            <li>
+              <img src="./static/img/icons/data.svg" alt="">
+              <span><strong>Cross-application workflows.</strong> Tasks connect analysis and reporting, such as
+                using results from ChimeraX to prepare a document in TeXstudio.</span>
+            </li>
+            <li>
+              <img src="./static/img/icons/eval.svg" alt="">
+              <span><strong>Multimodal agent evaluation.</strong> Compare LLMs, VLMs, and GUI action models
+                using screenshots, accessibility trees, or both, including agents with additional harnesses.</span>
+            </li>
+          </ul>
 
-          <div class="button-container">
-            <!-- replace arxiv -->
+          <div class="button-container hero-actions">
             <a href="https://arxiv.org/abs/2505.19897" class="button paper-link" target="_blank">
               <span class="icon is-small">
                 <i class="ai ai-arxiv"></i>
               </span>
               arXiv
             </a>
-            <!-- replace pdf -->
-            <!-- <a href="https://arxiv.org/abs/2412.19723" class="button paper-link" target="_blank">
-              <span class="icon is-small">
-                <i class="fas fa-file-pdf"></i>
-              </span>
-              <span>pdf</span>
-            </a> -->
-            <!-- replace image -->
             <a href="https://github.com/OS-Copilot/ScienceBoard" class="button" target="_blank">
               <span class="icon is-small">
                 <i class="fab fa-github"></i>
@@ -181,198 +171,172 @@
               </span>
               <span>Data</span>
             </a>
-            <a href="https://huggingface.co/OS-Copilot/ScienceBoard-Env" class="button" target="_blank">
-              <span class="icon is-small">
-                <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face logo"
-                  style="height: 1em;">
-              </span>
-              <span>VM Snapshot</span>
-            </a>
+            <div class="hero-action-pair">
+              <a href="https://huggingface.co/OS-Copilot/ScienceBoard-Env" class="button" target="_blank">
+                <span class="icon is-small">
+                  <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face logo"
+                    style="height: 1em;">
+                </span>
+                <span>VM Snapshot</span>
+              </a>
+              <a class="hero-leaderboard-bar" href="#eval-result">
+                <span class="hero-leaderboard-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 23.5h20M6 19v-6h3v6M12.5 19V5.5h3V19M19 19V9h3v10"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="hero-leaderboard-label">Leaderboard</span>
+                <span class="hero-leaderboard-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
         <div class="header-image">
-          <img draggable="false" src="static/img/scienceboard-cover.jpeg" alt="Teaser Image" class="teaser-image">
+          <img draggable="false" src="static/img/scienceboard-cover.jpeg" alt="A research robot surrounded by scientific tools and symbols" class="teaser-image" width="1024" height="1024" fetchpriority="high">
         </div>
       </div>
     </div>
   </div>
-  <d-article>
-    <div class="byline" style="grid-column-start: 3; grid-column-end: 13;">
+  <d-article class="project-article" id="main-content" role="main" tabindex="-1">
+    <div class="byline">
       <div class="byline-container">
-        <p>
-          <a href="https://qiushisun.github.io/" class="author-link" target="_blank">Qiushi Sun</a> &emsp;
-          <a href="https://github.com/ShiinaHiiragi" class="author-link" target="_blank">Zhoumianze Liu</a> &emsp;
-          <a href="https://chang-github-00.github.io/-changma/" class="author-link" target="_blank">Chang Ma &emsp;
-            <a href="https://heroding77.github.io/" class="author-link" target="_blank">Zichen Ding</a> &emsp;
-            <a href="https://xufangzhi.github.io/" class="author-link" target="_blank">Fangzhi Xu</a> &emsp;
-            <br>
-            <a href="https://scholar.google.com/citations?user=9gRQqSkAAAAJ" class="author-link"
-              target="_blank">Zhangyue Yin</a> &emsp;
-            <a href="https://zhao-ht.github.io/haitengzhao/" class="author-link" target="_blank">Haiteng Zhao</a> &emsp;
-            <a href="https://github.com/numbmelon" class="author-link" target="_blank">Zhengyu Wu</a> &emsp;
-            <a href="https://njucckevin.github.io/" class="author-link" target="_blank">Kanzhi Cheng</a> &emsp;
-            <a href="https://openreview.net/profile?id=%7EZhaoyang_Liu1" class="author-link" target="_blank">Zhaoyang
-              Liu</a> &emsp;
-            <br>
-            <a href="https://qtli.github.io/" class="author-link" target="_blank">Qintong Li</a> &emsp;
-            <a href="https://wjn1996.github.io/" class="author-link" target="_blank">Jianing Wang</a> &emsp;
-            <a href="https://xiangrutang.github.io/" class="author-link" target="_blank">Robert Tang</a> &emsp;
-            <a href="https://tianbaoxie.com/" class="author-link" target="_blank">Tianbao Xie</a> &emsp;
-            <a href="https://xcfeng.net/" class="author-link" target="_blank">Xiachong Feng</a>
-            <br>
-            <a href="https://lixiang3776.github.io/" class="author-link" target="_blank">Xiang Li</a> &emsp;
-            <a href="https://www.cs.hku.hk/index.php/people/academic-staff/kao" class="author-link" target="_blank">Ben
-              Kao</a> &emsp;
-            <a href="https://whai362.github.io/" class="author-link" target="_blank">Wenhai Wang</a> &emsp;
-            <a href="https://biqing-qi.github.io/" class="author-link" target="_blank">Biqing Qi</a> &emsp;
-            <a href="https://ikekonglp.github.io/" class="author-link" target="_blank">Lingpeng Kong</a> &emsp;
-            <a href="https://lividwo.github.io/zywu.github.io/" class="author-link" target="_blank">Zhiyong Wu</a>
-            <p></p>
-        </p>
-        <p class="logos-between">
-          <img src="public/logos/hku.png" style="height: 80px;">
-          <img src="public/logos/pjlab.png" style="height: 80px;">
-          <img src="public/logos/Fudan_University_Logo.svg.png" style="height: 80px;">
-          <img src="public/logos/pku.png" style="height: 80px;">
-          <img src="public/logos/Nanjing_University_Logo.svg.png" style="height: 80px;">
-          <img src="public/logos/ecnu.png" style="height: 80px;">
-          <img src="public/logos/Yale_University_Shield_1.svg.png" style="height: 80px;">
-        </p>
+        <ul class="author-list" aria-label="Authors">
+          <li><a href="https://qiushisun.github.io/" class="author-link" target="_blank">Qiushi Sun</a></li>
+          <li><a href="https://github.com/ShiinaHiiragi" class="author-link" target="_blank">Zhoumianze Liu</a></li>
+          <li><a href="https://chang-github-00.github.io/-changma/" class="author-link" target="_blank">Chang Ma</a></li>
+          <li><a href="https://heroding77.github.io/" class="author-link" target="_blank">Zichen Ding</a></li>
+          <li><a href="https://xufangzhi.github.io/" class="author-link" target="_blank">Fangzhi Xu</a></li>
+          <li><a href="https://scholar.google.com/citations?user=9gRQqSkAAAAJ" class="author-link" target="_blank">Zhangyue Yin</a></li>
+          <li><a href="https://zhao-ht.github.io/haitengzhao/" class="author-link" target="_blank">Haiteng Zhao</a></li>
+          <li><a href="https://github.com/numbmelon" class="author-link" target="_blank">Zhengyu Wu</a></li>
+          <li><a href="https://njucckevin.github.io/" class="author-link" target="_blank">Kanzhi Cheng</a></li>
+          <li><a href="https://openreview.net/profile?id=%7EZhaoyang_Liu1" class="author-link" target="_blank">Zhaoyang Liu</a></li>
+          <li><a href="https://qtli.github.io/" class="author-link" target="_blank">Qintong Li</a></li>
+          <li><a href="https://wjn1996.github.io/" class="author-link" target="_blank">Jianing Wang</a></li>
+          <li><a href="https://xiangrutang.github.io/" class="author-link" target="_blank">Robert Tang</a></li>
+          <li><a href="https://tianbaoxie.com/" class="author-link" target="_blank">Tianbao Xie</a></li>
+          <li><a href="https://xcfeng.net/" class="author-link" target="_blank">Xiachong Feng</a></li>
+          <li><a href="https://lixiang3776.github.io/" class="author-link" target="_blank">Xiang Li</a></li>
+          <li><a href="https://www.cs.hku.hk/index.php/people/academic-staff/kao" class="author-link" target="_blank">Ben Kao</a></li>
+          <li><a href="https://whai362.github.io/" class="author-link" target="_blank">Wenhai Wang</a></li>
+          <li><a href="https://biqing-qi.github.io/" class="author-link" target="_blank">Biqing Qi</a></li>
+          <li><a href="https://ikekonglp.github.io/" class="author-link" target="_blank">Lingpeng Kong</a></li>
+          <li><a href="https://lividwo.github.io/zywu.github.io/" class="author-link" target="_blank">Zhiyong Wu</a></li>
+        </ul>
+        <div class="institution-list" aria-label="Participating institutions">
+          <img src="public/logos/hku.png" alt="The University of Hong Kong" loading="lazy">
+          <img src="public/logos/pjlab.png" alt="Shanghai AI Laboratory" loading="lazy">
+          <img src="public/logos/Fudan_University_Logo.svg.png" alt="Fudan University" loading="lazy">
+          <img src="public/logos/pku.png" alt="Peking University" loading="lazy">
+          <img src="public/logos/Nanjing_University_Logo.svg.png" alt="Nanjing University" loading="lazy">
+          <img src="public/logos/ecnu.png" alt="East China Normal University" loading="lazy">
+          <img src="public/logos/Yale_University_Shield_1.svg.png" alt="Yale University" loading="lazy">
+        </div>
       </div>
     </div>
 
-    <div class="text news-section"
-      style="background: #EAF2FB; border: 1px solid #C7DBF0; border-radius: 12px; padding: 14px 22px 12px 22px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-      <h2 style="margin: 0 0 6px 0; font-size: 1.35em; color: #2B4A6F; font-family: inherit;">📢 News</h2>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2026-09-27</b> We release
-          OS-Wizard, a trajectory collection framework that achieves SOTA on ScienceBoard. </p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2026-01-26</b> ScienceBoard is accepted by <span
-          style="color: #C0392B; font-weight: bold;">ICLR 2026</span>! 🎉</p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2025-08-28</b> We release <a
-          href="https://arxiv.org/abs/2508.20096">CODA</a>, a dual-brain agent that achieves SOTA on ScienceBoard 🧠</p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2025-06-30</b> We release new evaluation results (GUI-Actor,
-        UI-TARS-1.5) and <a href="https://huggingface.co/datasets/OS-Copilot/ScienceBoard-Traj/tree/main">agent
-          trajectories</a>. 🎊</p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2025-06-08</b> ScienceBoard will be presented at <a
-          href="https://www.icml-computeruseagents.com/">WCUA@ICML 2025</a> as an oral paper! 🚀</p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2025-06-04</b> We release the <a
-          href="https://huggingface.co/OS-Copilot/ScienceBoard-Env">virtual machine snapshot</a> of ScienceBoard. 🌏</p>
-      <p style="margin: 4px 0; font-size: 1.05rem;"><b>2025-05-27</b> Initial release of our <a
-          href="https://arxiv.org/abs/2505.19897">paper</a>, environment, benchmark, and <a href="#">🌐 Project
-          Website</a>. Check it out! 🚀</p>
-    </div>
+    <section class="news-section" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <ul class="news-list">
+        <li>
+          <time datetime="2026-09-27">2026-09-27</time>
+          <p>We release OS-Wizard, a trajectory collection framework that achieves SOTA on ScienceBoard.</p>
+        </li>
+        <li>
+          <time datetime="2026-01-26">2026-01-26</time>
+          <p>ScienceBoard is accepted by <span class="venue-badge">ICLR 2026</span>!</p>
+        </li>
+        <li>
+          <time datetime="2025-08-28">2025-08-28</time>
+          <p>We release <a href="https://arxiv.org/abs/2508.20096">CODA</a>, a dual-brain agent that achieves SOTA on ScienceBoard.</p>
+        </li>
+      </ul>
+      <details class="earlier-updates">
+        <summary>Earlier updates</summary>
+        <ul class="news-list">
+          <li>
+            <time datetime="2025-06-30">2025-06-30</time>
+            <p>We release new evaluation results (GUI-Actor, UI-TARS-1.5) and
+              <a href="https://huggingface.co/datasets/OS-Copilot/ScienceBoard-Traj/tree/main">agent trajectories</a>.</p>
+          </li>
+          <li>
+            <time datetime="2025-06-08">2025-06-08</time>
+            <p>ScienceBoard will be presented at <a href="https://www.icml-computeruseagents.com/">WCUA@ICML 2025</a> as an oral paper!</p>
+          </li>
+          <li>
+            <time datetime="2025-06-04">2025-06-04</time>
+            <p>We release the <a href="https://huggingface.co/OS-Copilot/ScienceBoard-Env">virtual machine snapshot</a> of ScienceBoard.</p>
+          </li>
+          <li>
+            <time datetime="2025-05-27">2025-05-27</time>
+            <p>Initial release of our <a href="https://arxiv.org/abs/2505.19897">paper</a>, environment, benchmark,
+              and <a href="#">project website</a>.</p>
+          </li>
+        </ul>
+      </details>
+    </section>
 
-    <p class="text abstract">
-      <!-- <strong>vision-<i>centric</i></strong> -->
-      We introduce ScienceBoard, a realistic and multimodal environment designed to evaluate and advance computer-using
-      agents for scientific discovery. By integrating domain-specific software and curating a benchmark of validated
-      workflows, ScienceBoard enables rigorous assessment of agents’ abilities to operate in real scientific settings.
+    <nav class="section-nav" aria-label="On this page">
+      <a href="#main-pipeline">Workflows</a>
+      <a href="#environment">Environment</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#eval-result">Leaderboard</a>
+      <a href="#citation">Citation</a>
+    </nav>
 
-      <br><br>
-      ScienceBoard is built around the following components, aiming for synthesizing high-quality trajectory data for GUI
-      agents:
-    <ol class="text">
-      <li><strong><a href="#visual_representations">&sect;Computer-using Agents for Scientific Discovery</a></strong>:
-        ScienceBoard pioneers the application of computer-using agents to real-world scientific discovery, enabling
-        digital automation for complex science tasks.</li>
-      <li><strong><a href="#connector_design">&sect;Infra for Scientific Discovery</a></strong>: ScienceBoard provides a
-        visually rich and dynamically configurable Ubuntu-based VM serves as the scientific playground, supporting both
-        GUI and CLI interactions and enabling agents to perform end-to-end tasks like simulation and computation.
-      </li>
-      <li><strong><a href="#instruction_data">&sect;Challenging Benchmark</a></strong>: We curate a benchmark of 169
-        human-annotated tasks across 6 scientific domains, each paired with automated evaluation functions for reliable
-        task validation.</li>
-      <li><strong><a href="#eval-result">&sect;Systematic Evaluation and Analysis</a></strong>: Comprehensive
-        experiments are conducted with state-of-the-art LLMs, VLMs, and GUI action models. We further provide insights
-        into current agent limitations and guiding future research.</li>
-    </ol>
-    </p>
-
-    <div class="icon-row">
-      <a href="#main-pipeline" class="icon-link">
-        <img src="static/img/icons/visual.svg" alt="Visual Representation Logo" class="icon">
-        Main<br>Pipeline
-      </a>
-      <!-- <a href="#connector_design" class="icon-link">
-        <img src="static/img/icons/connector.svg" alt="Connector Logo" class="icon">
-        Perform<br>Design
-      </a> -->
-      <!-- <a href="#instruction_data" class="icon-link">
-        <img src="static/img/icons/data.svg" alt="Data Logo" class="icon">
-        Instruction<br>Data
-      </a> -->
-      <a href="#eval-result" class="icon-link">
-        <img src="static/img/icons/eval.svg" alt="Eval Logo" class="icon">
-        Evaluation<br>Results
-      </a>
-      <a href="#in-depth-anal" class="icon-link">
-        <img src="static/img/icons/data.svg" alt="Data Logo" class="icon">
-        In-depth<br>Analysis
-      </a>
-      <a href="https://github.com/OS-Copilot/ScienceBoard" class="icon-link" target="_blank">
-        <img src="static/img/icons/data.svg" alt="Data Logo" class="icon">
-        Code<br>Data
-      </a>
-    </div>
-
-    <p class="click-hint" style="width: 85%;">
-      <img src="static/img/icons/click.gif" style="width: 1.5rem">
-      <strong>Click to jump to each section.</strong>
-    </p>
-
-
-    <p class="text abstract">
-      We will release all <a href="https://github.com/OS-Copilot/ScienceBoard"
-        target="_blank">codes for infra</a>, benchmark evaluation pipelines and more
-      details. We hope ScienceBoard can inspire and boost future research advancing computer-using agents in scientific
-      workflows.
-    </p>
-
-    <h1 class="text" id="main-pipeline">Computer-using Agents for Science</h1>
+    <h2 class="text section-title" id="main-pipeline">Computer-using agents for science</h2>
 
     <p class="text">
-      Large Language Models (LLMs) and Vision-Language Models (VLMs) have significantly advanced the development of
-      autonomous agents capable of interacting with digital systems. Recent progress in computer-using agents<d-cite
-        key="wu2024oscopilot"></d-cite>—agents
-      that operate through GUI and CLI interfaces—has unlocked new possibilities for automating complex workflows in
-      domains like software engineering and web navigation<d-cite key="zhou2024webarena"></d-cite>.
-
-      ScienceBoard is the first to extend this paradigm to scientific discovery, a domain where agents must not only
-      operate software, but also demonstrate domain understanding, precise control, and multi-step reasoning. From
-      simulating planetary motion in Celestia to manipulating molecular structures in ChimeraX, scientific tasks require
-      agents to execute precise interactions grounded in both visual perception and scientific knowledge.
+      Computer-using agents operate software through GUI and CLI interfaces<d-cite key="wu2024oscopilot"></d-cite>.
+      ScienceBoard extends interactive agent evaluation<d-cite key="zhou2024webarena"></d-cite> to scientific workflows,
+      where completing a task requires domain knowledge, visual reasoning, and a sequence of precise actions.
+      Tasks range from protein-structure analysis in ChimeraX to exploring planetary orbits in Celestia.
     </p>
 
-    <img src="public/traj.gif" width="100%">
+    <figure class="workflow-figure">
+      <picture class="workflow-demo">
+        <source srcset="public/traj-poster.webp" media="(prefers-reduced-motion: reduce)">
+        <img id="workflow-image" src="public/traj.gif" width="1228" height="720"
+          alt="Examples of protein-structure prediction in ChimeraX and planetary-orbit exploration in Celestia"
+          loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        <span>Protein-structure prediction in ChimeraX and exploration of planetary orbits in Celestia.</span>
+      </figcaption>
+    </figure>
 
+
+    <h2 class="text section-title" id="environment">ScienceBoard environment</h2>
 
     <p class="text">
-      computer-using agents in ScienceBoard can simulate the real behavior of human scientists operating complex tools.
-      This foundation sets the stage for developing AI co-scientists that can assist, or even automate the scientific
-      research lifecycle.
+      ScienceBoard runs in an Ubuntu virtual machine with professional scientific software.
+      Agents interact with the desktop through clicks, typing, and terminal commands, while application states
+      support automatic evaluation of their work.
     </p>
 
-
-    <h1 class="text">ScienceBoard Environment</h1>
+    <figure class="workflow-figure">
+      <picture class="workflow-demo">
+        <source srcset="public/arch-poster.webp" media="(prefers-reduced-motion: reduce)">
+        <img id="environment-image" src="public/arch.gif" width="1353" height="720"
+          alt="Overview of the ScienceBoard environment and scientific applications" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        <span>Scientific applications and workflows available in the ScienceBoard virtual machine.</span>
+      </figcaption>
+    </figure>
 
     <p class="text">
-      The ScienceBoard Environment offers a dynamic, multimodal platform where agents interact with real scientific
-      software in a virtualized desktop. Built on an Ubuntu-based virtual machine, this environment integrates graphical
-      and command-line interfaces, enabling agents to complete tasks just as human researchers would—by clicking,
-      typing, or issuing terminal commands.
-    </p>
-
-    <img src="public/arch.gif" width="100%">
-
-    <p class="text">
-      Each software is carefully integrated and adapted to expose internal application states, allowing for fine-grained
-      state tracking and automatic evaluation. Agents perceive the environment through textual (a11ytree), visual
-      (screenshot), or hybrid observation modalities, and operate via a unified action space covering GUI actions, CLI
-      commands, and external API calls.
+      Observations can include screenshots, accessibility trees, or both. The environment supports GUI actions,
+      CLI commands, and external API calls; individual evaluations may restrict these capabilities.
     </p>
 
 
-    <h1 class="text">ScienceBoard Benchmark</h1>
+    <h2 class="text section-title" id="benchmark">ScienceBoard benchmark</h2>
 
     <p class="text">
       The ScienceBoard Benchmark is a curated suite of 169 high-quality tasks spanning six scientific domains, designed
@@ -381,8 +345,8 @@
       geospatial modeling and formal proof construction.
     </p>
 
-    <div class="text" style="display: flex; align-items: center;">
-      <div id="status" style="display: flex; flex-direction: column; align-items: center; margin-right: 112px;">
+    <div class="text benchmark-overview">
+      <div id="status">
         <div class="table-container" style="margin-bottom: 4px;">
           <table class="data-table" style="border-collapse: collapse;">
             <thead>
@@ -431,38 +395,35 @@
                 <td colspan="2">Instructions</td>
               </tr>
               <tr>
-                <td>Average length of task instructions</td>
+                <td>Avg. task instruction length</td>
                 <td style="text-align: right;">20.0</td>
               </tr>
               <tr>
-                <td class="bottom-border">Average length of agentic prompts</td>
+                <td class="bottom-border">Avg. agent prompt length</td>
                 <td class="bottom-border" style="text-align: right;">374.9</td>
               </tr>
               <tr>
                 <td colspan="2">Execution</td>
               </tr>
               <tr>
-                <td>Average steps</td>
+                <td>Optimal human steps</td>
                 <td style="text-align: right;">9.0</td>
               </tr>
               <tr>
-                <td class="bottom-border">Average time comsumption</td>
-                <td class="bottom-border" style="text-align: right;">124(s)</td>
+                <td class="bottom-border">Avg. completion time</td>
+                <td class="bottom-border" style="text-align: right;">124 s</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <figcaption style="text-align: center; width: 140%; font-size: 1rem">
+        <figcaption>
           Table: Statistics of ScienceBoard
         </figcaption>
       </div>
-      <div style="flex-grow: 1;">
-        <canvas id="test-dist"></canvas>
+      <div class="benchmark-chart">
+        <canvas id="test-dist" role="img" aria-label="Task distribution across Lean, KAlgebra, ChimeraX, Celestia, GRASS GIS, and TeXstudio"></canvas>
       </div>
     </div>
-    </div>
-
-
     <p class="text">
       Each task is validated and categorized by interface modality (GUI, CLI, or hybrid) and difficulty level, ensuring
       both diversity and challenge. Notably, ScienceBoard supports cross-application workflows, such as generating
@@ -471,54 +432,54 @@
       The benchmark pushes beyond QA or code generation, setting a new bar for evaluating agents on tool use, coding,
       visual/textual reasoning, and domain-specific knowledge in real research contexts. </p>
 
-    <hr>
-
-
-
     <div id='visual-representation' class="viusal-representation-block">
-      <h1 class="text" id="eval-result">Evaluations </h1>
-
-      <h2 class="text">Main Settings </h2>
-
-      <p class="text">
-        Even state-of-the-art models like GPT-5 and Claude achieve only ~20% average success on ScienceBoard.
-        Open-source agents perform slightly worse, often dropping below 12%, and sometimes approaching 0% in specific
-        task categories—highlighting a significant gap compared to human performance.
-        The results are shown in <a href="#leaderboard">Table 1</a>
-      </p>
-
-      <div class="text" style="display: flex; margin-top: 12px; margin-bottom: 8px;">
-        <button class="button is-active" onclick="externalOptionChange(this, 'screenshot')">Screenshot</button>
-        <button class="button is-active avoid-attach" onclick="externalOptionChange(this, 'a11y_tree')">A11y
-          Tree</button>
-        <button class="button is-active avoid-attach"
-          onclick="externalOptionChange(this, 'screenshot+a11y_tree')">Screenshot + A11y Tree</button>
-        <button class="button is-active avoid-attach" onclick="externalOptionChange(this, 'set_of_marks')">Set of
-          Marks</button>
-        <button class="button avoid-attach" onclick="externalOptionChange(this, 'model_only')">Model Only</button>
-        <input class="input avoid-attach" type="text" oninput="externalFilterChange(event)" style="font-family: serif;"
-          placeholder="Search by keywords">
-        <span class="protocol-legend">
-          <span class="protocol-dot base"></span> Model
-          <span class="protocol-dot harness"></span> with Harness
-        </span>
+      <div class="evaluation-overview">
+        <h2 class="section-title" id="eval-result">Leaderboard</h2>
       </div>
-      <div class="text" id="leaderboard" style="height: 750px; margin-top: 0;"></div>
+
+      <div class="text leaderboard-panel">
+        <div class="leaderboard-controls" role="group" aria-label="Leaderboard filters">
+          <div class="filter-group observation-filters">
+            <span class="filter-label" id="observation-label">Observation</span>
+            <div class="filter-options" role="group" aria-labelledby="observation-label">
+              <button class="button is-active" aria-pressed="true" aria-controls="leaderboard" onclick="externalOptionChange(this, 'screenshot')">Screenshot</button>
+              <button class="button is-active avoid-attach" aria-pressed="true" aria-controls="leaderboard" onclick="externalOptionChange(this, 'a11y_tree')">A11y
+                Tree</button>
+              <button class="button is-active avoid-attach" aria-pressed="true" aria-controls="leaderboard"
+                onclick="externalOptionChange(this, 'screenshot+a11y_tree')">Screenshot + A11y Tree</button>
+              <button class="button is-active avoid-attach" aria-pressed="true" aria-controls="leaderboard" onclick="externalOptionChange(this, 'set_of_marks')">Set of
+                Marks</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label" id="protocol-label">Protocol</span>
+            <div class="filter-options" role="group" aria-labelledby="protocol-label">
+              <button class="button is-active" data-protocol="all" aria-pressed="true" aria-controls="leaderboard" onclick="setProtocolFilter(false)">All</button>
+              <button class="button" data-protocol="model" aria-pressed="false" aria-controls="leaderboard" onclick="setProtocolFilter(true)">Model only</button>
+            </div>
+          </div>
+          <div class="filter-group leaderboard-search">
+            <label class="filter-label" for="leaderboard-search">Search</label>
+            <input class="input" id="leaderboard-search" type="search" aria-label="Search models and settings" aria-controls="leaderboard" oninput="externalFilterChange(event)"
+              placeholder="Search by keywords">
+          </div>
+        </div>
+        <div class="leaderboard" id="leaderboard" aria-label="ScienceBoard model leaderboard" aria-describedby="leaderboard-protocol"></div>
+        <div class="leaderboard-footer">
+          <p class="leaderboard-note" id="leaderboard-protocol">
+            Results marked “100 steps” use the native ScienceBoard agent with GUI-only actions.
+          </p>
+          <span id="leaderboard-count" class="leaderboard-count" aria-live="polite"></span>
+        </div>
+      </div>
 
       <p class="text">
-        <strong>Domain-Specific Challenges:</strong> Agents perform relatively well on algebra and biochemistry tasks,
-        but struggle significantly in geospatial and astronomy domains. This gap stems from two factors: (1) GUI-heavy
-        interactions in GIS/astronomy are harder to ground visually than CLI-based tasks, and (2) these domains feature
-        dense, complex visuals (e.g., maps, star charts) that strain current models' spatial reasoning abilities.</li>
-      </p>
-      <p class="text">
-        <strong>Impact of Observations:</strong> Multimodal input improves performance. The best results come from
-        combining screenshots with a11ytree representations, offering both visual grounding and structured element data.
-        In contrast, Set-of-Mark (SoM) sometimes introduces noise, especially in visually crowded interfaces like
-        Celestia.
+        <strong>Domain-Specific Challenges:</strong> Strong overall scores do not guarantee success across all domains.
+        In the 100-step evaluations, formal theorem proving remains difficult even for models that perform well on
+        molecular and geospatial tasks.
       </p>
 
-      <h2 class="text" id="in-depth-anal">Disentangled Planning and Action </h2>
+      <h3 class="text subsection-title" id="in-depth-anal">Disentangled planning and action</h3>
       <!-- <p class="text">
         Then, we evaluate OS-Genesis on web task, using challenging online benchmark: WebArena<d-cite
           key="zhou2024webarena"></d-cite> as the testbed.
@@ -533,50 +494,48 @@
         key="qin2025uitars"></d-cite> as the executor, success rates increase notably across domains.
       </p>
       
-      <div class="text" id="leaderboard-seeact" style="height: 265px;"></div>
+      <div class="text leaderboard" id="leaderboard-seeact" aria-label="Planning and action evaluation results"></div>
 
       <div class="text"><strong>Implication</strong>: These findings highlight the potential of building multi-agent systems where
         different components specialize in distinct subtasks—planning, grounding, or domain understanding—paving the way
         for scalable and adaptable scientific agents.</div>
     </div>
 
-    <div id="conclusion" style="position: relative; margin-top: 40px; margin-bottom: 0px;">
-      <h2 class="text" style="margin-top:0px; margin-bottom:10px">Conclusion</h2>
-      <p class="text">
-        ScienceBoard represents a major step toward building intelligent, computer-using agents for real scientific
-        workflows. By combining a realistic, multimodal environment with a challenging benchmark grounded in domain
-        expertise, ScienceBoard enables rigorous evaluation of agents in tasks far beyond static QA or code generation.
-        Our findings reveal that even top-tier models fall short of human performance, especially in visually complex or
-        domain-specific scenarios. However, modular designs, multimodal input, and agent specialization show promising
-        gains—pointing to a path forward. ScienceBoard lays the foundation for the next generation of AI research
-        assistants. We invite the community to explore, evaluate, and build upon this platform to accelerate progress
-        toward truly autonomous scientific discovery.
-      </p>
-    </div>
+    <section id="conclusion" class="project-summary">
+      <h2 class="section-title">Build on ScienceBoard</h2>
+      <p>ScienceBoard brings professional scientific software and automated task evaluators into one environment.
+        Use it to evaluate agents or collect trajectories from scientific workflows.</p>
+      <div class="resource-links">
+        <a href="https://github.com/OS-Copilot/ScienceBoard" target="_blank">Code &amp; evaluation</a>
+        <a href="https://huggingface.co/datasets/OS-Copilot/ScienceBoard" target="_blank">Benchmark data</a>
+        <a href="https://huggingface.co/OS-Copilot/ScienceBoard-Env" target="_blank">Virtual machine</a>
+      </div>
+    </section>
 
-    <div id="Acknowledgement" style="position: relative; margin-top: 40px; margin-bottom: 0px;">
-      <h2 class="text" style="margin-top:0px; margin-bottom:10px">Acknowledgement</h2>
-      <p class="text">
-        We would like to thank <a href="https://github.com/xlang-ai/OSWorld" target="_blank">OSWorld</a> <d-cite
-        key="OSWorld"></d-cite> authors for
-        helping us tackle various issues in building infra and task evaluation, as well as the <a
-          href="https://cambrian-mllm.github.io/" target="_blank">Cambrian</a> authors for providing this webpage
-        template.
+    <section id="Acknowledgement" class="acknowledgement">
+      <h2 class="small-title">Acknowledgements</h2>
+      <p>
+        We thank the <a href="https://github.com/xlang-ai/OSWorld" target="_blank">OSWorld</a>
+        authors<d-cite key="OSWorld"></d-cite> for their support with infrastructure and task evaluation,
+        and <a href="https://cambrian-mllm.github.io/" target="_blank">Cambrian</a> for the webpage template.
       </p>
-    </div>
+    </section>
 
   </d-article>
-  <d-appendix>
-    <h3>BibTeX</h3>
-    <p class="bibtex">
-      @article{sun2025scienceboard, <br>
-      &nbsp;&nbsp; title={ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows}, <br>
-      &nbsp;&nbsp; author={Qiushi Sun and Zhoumianze Liu and Chang Ma and Zichen Ding and Fangzhi Xu and Zhangyue Yin
-      and Haiteng Zhao and Zhenyu Wu and Kanzhi Cheng and Zhaoyang Liu and others}, <br>
-      &nbsp;&nbsp; year={2025}, <br>
-      &nbsp;&nbsp; journal={arXiv preprint arXiv:2505.19897} <br>
-      }
-    </p>
+  <d-appendix class="project-appendix" id="citation">
+    <div class="citation-head">
+      <h2>Citation</h2>
+      <button class="copy-button" id="copy-citation" type="button">Copy BibTeX</button>
+    </div>
+    <pre class="citation-code"><code id="citation-code">@inproceedings{sun2026scienceboard,
+  title={Scienceboard: Evaluating multimodal autonomous agents in realistic scientific workflows},
+  author={Sun, Qiushi and Liu, Zhoumianze and Ma, Chang and Ding, Zichen and Xu, Fangzhi and Yin, Zhangyue and Zhao, Haiteng and Wu, Zhenyu and Cheng, Kanzhi and Liu, Zhaoyang and others},
+  booktitle={International Conference on Learning Representations},
+  volume={2026},
+  pages={75694--75731},
+  year={2026}
+}</code></pre>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 
     <d-footnote-list></d-footnote-list>
     <d-citation-list></d-citation-list>
@@ -587,127 +546,49 @@
 
 
 <script>
-  Chart.defaults.font.family = "Charter";
-  const outerLabels = [
-    "Metamath",
-    "Algebra",
-    "Geometry",
-    "Analysis",
-    "Open Prob.",
-    "Direct Inst.",
-    "Basic Ops.",
-    "Adv. Knowledge",
-    "Comp. Reasoning",
-    "Software Config.",
-    "Struct. Anly.",
-    "Data Interp.",
-    "Struct. Pred.",
-    "Basic Settings",
-    "Spatial Reasoning",
-    "Data Queries",
-    "Simulation",
-    "Basic Manip.",
-    "Map Display",
-    "Image Anly.",
-    "Data Editing",
-    "Basic Usage",
-    "Layout",
-    "Fig. Editing"
-  ];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const menuButton = document.querySelector(".navbar-burger");
+  const researchMenu = document.querySelector("#research-menu");
+  const researchDropdown = document.querySelector(".research-dropdown");
+  const researchButton = document.querySelector(".research-toggle");
 
-  innerLabels = [
-    "Lean4",
-    "Kalgebra",
-    "ChimeraX",
-    "Celestia",
-    "GrassGIS",
-    "TeX"
-  ]
+  const setResearchOpen = (open) => {
+    researchDropdown.classList.toggle("is-active", open);
+    researchButton.setAttribute("aria-expanded", String(open));
+  };
 
-  new Chart(document.querySelector("#test-dist"), {
-    type: "pie",
-    data: {
-      datasets: [
-        {
-          data: [5, 7, 5, 7, 2, 4, 7, 17, 3, 11, 8, 7, 3, 8, 12, 10, 3, 10, 13, 7, 4, 5, 5, 5],
-          backgroundColor: [
-            "#DCE7F2",
-            "#DCE7F2",
-            "#DCE7F2",
-            "#DCE7F2",
-            "#DCE7F2",
-            "#9AAED3",
-            "#9AAED3",
-            "#9AAED3",
-            "#9AAED3",
-            "#F6D4DA",
-            "#F6D4DA",
-            "#F6D4DA",
-            "#F6D4DA",
-            "#F9F0C8",
-            "#F9F0C8",
-            "#F9F0C8",
-            "#F9F0C8",
-            "#F2F2FB",
-            "#F2F2FB",
-            "#F2F2FB",
-            "#F2F2FB",
-            "#C1EBE3",
-            "#C1EBE3",
-            "#C1EBE3"
-          ],
-          datalabels: {
-            formatter: (value, context) =>
-              outerLabels[context.dataIndex].split(" ").map((item) => item[0]).join("") + ` (${value})`
-                ?? ""
-          }
-        },
-        {
-          data: [26, 31, 29, 33, 34, 15],
-          backgroundColor: [
-            "#BCD3E7",
-            "#6D8ABE",
-            "#EAB5BF",
-            "#F6DF9B",
-            "#E6E6FA",
-            "#A1D9C9"
-          ],
-          datalabels: {
-            formatter: (value, context) => innerLabels[context.dataIndex] + ` (${value})`
-          }
-        }
-      ]
-    },
-    options: {
-      plugins: {
-        legend: {
-          display: false
-        },
-        datalabels: {
-          formatter: (value, context) => {
-            return context.chart.data.labels[context.dataIndex] || "";
-          },
-          color: "#000",
-          font: {
-            weight: "bold",
-            size: 14
-          }
-        },
-        tooltip: {
-          callbacks: {
-            label: (context) => {
-              if (context.datasetIndex === 0) {
-                return outerLabels[context.dataIndex] + ": " + context.formattedValue;
-              } else if (context.datasetIndex === 1) {
-                return innerLabels[context.dataIndex] + ": " + context.formattedValue;
-              }
-            }
-          }
-        }
-      }
-    },
-    plugins: [ChartDataLabels]
+  const setMenuOpen = (open) => {
+    menuButton.classList.toggle("is-active", open);
+    researchMenu.classList.toggle("is-active", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close research menu" : "Open research menu");
+    setResearchOpen(open);
+  };
+
+  menuButton.addEventListener("click", () => {
+    setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
   });
+  researchButton.addEventListener("click", () => {
+    setResearchOpen(researchButton.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (researchMenu.classList.contains("is-active")) {
+      setMenuOpen(false);
+      const focusTarget = menuButton.getClientRects().length ? menuButton : researchButton;
+      focusTarget.focus();
+    } else if (researchDropdown.classList.contains("is-active")) {
+      setResearchOpen(false);
+      researchButton.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".navbar")) setMenuOpen(false);
+  });
+  researchMenu.addEventListener("click", (event) => {
+    if (event.target.closest("a[href]")) setMenuOpen(false);
+  });
+
 
   let filterCondition = {
     "screenshot": true,
@@ -738,13 +619,9 @@
   }
 
   const externalOptionChange = (element, option) => {
-    if (element.classList.contains("is-active")) {
-      element.classList.remove("is-active");
-    } else {
-      element.classList.add("is-active");
-    }
-
     filterCondition[option] = !filterCondition[option];
+    element.classList.toggle("is-active", filterCondition[option]);
+    element.setAttribute("aria-pressed", String(filterCondition[option]));
     document.gridApi.onFilterChanged();
   };
 
@@ -752,8 +629,260 @@
     document.gridApi.setGridOption("quickFilterText", event.target.value);
   }
 
+  const setProtocolFilter = (modelOnly) => {
+    filterCondition.model_only = modelOnly;
+    document.querySelectorAll("[data-protocol]").forEach((button) => {
+      const active = (button.dataset.protocol === "model") === modelOnly;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    document.gridApi.onFilterChanged();
+  };
+
+  const renderModelCell = (params, showProtocol = true) => {
+    const [name, rawSetting = ""] = params.value.split(" w/ ");
+    const setting = rawSetting
+      .replace("screenshot+a11y_tree", "Screenshot + A11y tree")
+      .replace("screenshot", "Screenshot")
+      .replace("a11y_tree", "A11y tree")
+      .replace("set_of_marks", "Set of marks")
+      .replace(" (100 steps)", " · 100 steps");
+    const cell = document.createElement("div");
+    cell.className = "model-cell";
+    cell.title = params.value;
+    const heading = document.createElement("div");
+    heading.className = "model-heading";
+    if (params.data.icon) {
+      const icon = document.createElement("img");
+      icon.src = "public/logos/" + params.data.icon;
+      icon.alt = "";
+      icon.width = 20;
+      icon.height = 20;
+      heading.append(icon);
+    } else {
+      const initial = document.createElement("span");
+      initial.className = "model-initial";
+      initial.textContent = name.charAt(0);
+      initial.setAttribute("aria-hidden", "true");
+      heading.append(initial);
+    }
+    const modelName = document.createElement("span");
+    modelName.className = "model-name";
+    modelName.textContent = name;
+    heading.append(modelName);
+    if (showProtocol) {
+      const protocol = document.createElement("span");
+      protocol.className = "protocol-label " + (params.data.harness ? "harness" : "base");
+      const dot = document.createElement("span");
+      dot.className = "protocol-dot " + (params.data.harness ? "harness" : "base");
+      dot.setAttribute("aria-hidden", "true");
+      protocol.append(dot, params.data.harness ? "With harness" : "Model");
+      heading.append(protocol);
+    }
+    const details = document.createElement("span");
+    details.className = "model-setting";
+    details.textContent = setting;
+    cell.append(heading, details);
+    return cell;
+  };
+
+  const renderOverallScore = (params) => {
+    const cell = document.createElement("div");
+    cell.className = "overall-score";
+    const value = document.createElement("span");
+    value.textContent = params.value.toFixed(2);
+    const track = document.createElement("span");
+    track.className = "score-track";
+    track.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("span");
+    fill.className = "score-fill";
+    fill.style.width = Math.max(0, Math.min(100, params.value)) + "%";
+    track.append(fill);
+    cell.append(value, track);
+    return cell;
+  };
+
+  const scoreColumns = (fields, compact = false) => {
+    const labels = {
+      acc: ["Overall", "Overall"],
+      alg: ["Algebra", "Algebra"],
+      bio: ["Biochem.", "Biochemistry"],
+      gis: ["GIS", "Geospatial"],
+      atp: ["Theorem proving", "Automated theorem proving"],
+      ast: ["Astronomy", "Astronomy"],
+      doc: ["Documents", "Document preparation"]
+    };
+    return fields.map((field) => ({
+      field: field,
+      headerName: labels[field][0],
+      headerTooltip: labels[field][1] + " task success rate (%)",
+      type: "numericColumn",
+      sortingOrder: ["desc", "asc", null],
+      flex: field === "acc" ? 1.15 : 1,
+      minWidth: field === "acc" ? (compact ? 96 : 110) : 90,
+      valueFormatter: (params) => params.value?.toFixed(2),
+      ...(field === "acc" ? {
+        initialSort: "desc",
+        cellClass: "overall-column",
+        cellRenderer: renderOverallScore
+      } : { cellClass: "domain-column" })
+    }));
+  };
+
+  const leaderboardColumns = (width) => {
+    const compact = width < 700;
+    return [
+      {
+        field: "model",
+        headerName: "Model & settings",
+        flex: 3.2,
+        minWidth: compact ? Math.min(280, Math.max(180, width - 96)) : 280,
+        autoHeight: true,
+        wrapText: true,
+        cellRenderer: (params) => renderModelCell(params)
+      },
+      {
+        headerName: "Success rate (%)",
+        children: scoreColumns(["acc", "alg", "bio", "gis", "atp", "ast", "doc"], compact)
+      }
+    ];
+  };
+  let leaderboardWidth = document.querySelector("#leaderboard").clientWidth;
+
   const gridOptions = {
     rowData: [
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-6-Astra w/ screenshot (100 steps)",
+        harness: false,
+        alg: 83.87,
+        bio: 79.31,
+        gis: 73.53,
+        atp: 50.00,
+        ast: 69.70,
+        doc: 93.75,
+        acc: 73.96
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-6.1-Sol w/ screenshot (100 steps)",
+        harness: false,
+        alg: 83.87,
+        bio: 75.86,
+        gis: 82.35,
+        atp: 38.46,
+        ast: 60.61,
+        doc: 75.00,
+        acc: 69.82
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-5.6-Luna w/ screenshot (100 steps)",
+        harness: false,
+        alg: 22.58,
+        bio: 75.86,
+        gis: 17.65,
+        atp: 7.69,
+        ast: 0.00,
+        doc: 25.00,
+        acc: 24.26
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-6-Luna w/ screenshot (100 steps)",
+        harness: false,
+        alg: 16.13,
+        bio: 65.52,
+        gis: 8.82,
+        atp: 0.00,
+        ast: 12.12,
+        doc: 25.00,
+        acc: 20.71
+      },
+      {
+        icon: "deepseek.webp",
+        model: "DeepSeek 1017 w/ screenshot (100 steps)",
+        harness: false,
+        alg: 58.06,
+        bio: 79.31,
+        gis: 26.47,
+        atp: 11.54,
+        ast: 33.33,
+        doc: 68.75,
+        acc: 44.38
+      },
+      {
+        icon: "google-gemini-icon.svg",
+        model: "Argon w/ screenshot (100 steps)",
+        harness: false,
+        alg: 74.19,
+        bio: 89.66,
+        gis: 88.24,
+        atp: 42.31,
+        ast: 69.70,
+        doc: 93.75,
+        acc: 75.74
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-6-Astra w/ screenshot+a11y_tree (100 steps)",
+        harness: false,
+        alg: 83.87,
+        bio: 79.31,
+        gis: 85.29,
+        atp: 50.00,
+        ast: 57.58,
+        doc: 93.75,
+        acc: 73.96
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-5.6-Luna w/ screenshot+a11y_tree (100 steps)",
+        harness: false,
+        alg: 16.13,
+        bio: 79.31,
+        gis: 29.41,
+        atp: 23.08,
+        ast: 12.12,
+        doc: 37.50,
+        acc: 31.95
+      },
+      {
+        icon: "chatgpt-icon.svg",
+        model: "GPT-6-Luna w/ screenshot+a11y_tree (100 steps)",
+        harness: false,
+        alg: 54.84,
+        bio: 65.52,
+        gis: 23.53,
+        atp: 0.00,
+        ast: 21.21,
+        doc: 25.00,
+        acc: 32.54
+      },
+      {
+        icon: "deepseek.webp",
+        model: "DeepSeek 1017 w/ screenshot+a11y_tree (100 steps)",
+        harness: false,
+        alg: 77.42,
+        bio: 75.86,
+        gis: 52.94,
+        atp: 42.31,
+        ast: 33.33,
+        doc: 75.00,
+        acc: 57.99
+      },
+      {
+        icon: "google-gemini-icon.svg",
+        model: "Argon w/ screenshot+a11y_tree (100 steps)",
+        harness: false,
+        alg: 70.97,
+        bio: 86.21,
+        gis: 91.18,
+        atp: 50.00,
+        ast: 63.64,
+        doc: 93.75,
+        acc: 75.15
+      },
       {
         icon: "chatgpt-icon.svg",
         model: "GPT-5.6-Sol w/ screenshot",
@@ -1238,76 +1367,22 @@
         acc: 2.18
       }
     ],
-    columnDefs: [
-      {
-        field: "icon",
-        headerName: "",
-        cellRenderer: function(params) {
-          return `<img src='public/logos/${params.value}'/>`
-        },
-        lockPosition: true,
-        suppressMovable: true,
-        resizable: false,
-        sortable: false,
-        suppressSizeToFit: true,
-        width: 64,
-        minWidth: 64,
-        maxWidth: 64
-      },
-      {
-        field: "model",
-        headerName: "Model & Settings",
-        flex: 2.5,
-        cellRenderer: (params) => {
-          const cls = params.data.harness ? "harness" : "base";
-          return `<span class="model-cell"><span class="model-name">${params.value}</span>` +
-            `<span class="protocol-dot ${cls}"></span></span>`;
-        }
-      },
-      {
-        field: "acc",
-        headerName: "% Acc",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-        sort: "desc"
-      },
-      {
-        field: "alg",
-        headerName: "% Alg",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "bio",
-        headerName: "% Biochem",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "gis",
-        headerName: "% GIS",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "atp",
-        headerName: "% ATP",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "ast",
-        headerName: "% Astron",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "doc",
-        headerName: "% Doc",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      }
-    ],
+    columnDefs: leaderboardColumns(leaderboardWidth),
+    defaultColDef: { minWidth: 90, wrapHeaderText: true, autoHeaderHeight: true },
+    rowHeight: 64,
+    groupHeaderHeight: 28,
+    animateRows: !reducedMotion.matches,
+    onGridSizeChanged: ({ api, clientWidth }) => {
+      if (clientWidth === leaderboardWidth) return;
+      leaderboardWidth = clientWidth;
+      api.setGridOption("columnDefs", leaderboardColumns(clientWidth));
+    },
+    onModelUpdated: ({ api }) => {
+      const visible = api.getDisplayedRowCount();
+      const total = api.getGridOption("rowData").length;
+      document.querySelector("#leaderboard-count").textContent =
+        visible === total ? `${total} results` : `${visible} of ${total} results`;
+    },
     isExternalFilterPresent: () => true,
     doesExternalFilterPass: doesExternalFilterPass
   };
@@ -1364,62 +1439,30 @@
     ],
     columnDefs: [
       {
-        field: "icon",
-        headerName: "",
-        cellRenderer: function(params) {
-          return `<img src='public/logos/${params.value}'/>`
-        },
-        lockPosition: true,
-        suppressMovable: true,
-        resizable: false,
-        sortable: false,
-        suppressSizeToFit: true,
-        width: 64,
-        minWidth: 64,
-        maxWidth: 64
-      },
-      {
         field: "model",
-        headerName: "Model & Settings",
-        flex: 4.5
+        headerName: "Planner & executor",
+        flex: 4.5,
+        minWidth: 360,
+        autoHeight: true,
+        wrapText: true,
+        cellRenderer: (params) => renderModelCell(params, false)
       },
       {
-        field: "acc",
-        headerName: "% Acc",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-        sort: "desc"
-      },
-      {
-        field: "alg",
-        headerName: "% Alg",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "bio",
-        headerName: "% Biochem",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "gis",
-        headerName: "% GIS",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
-      },
-      {
-        field: "ast",
-        headerName: "% Astron",
-        flex: 1,
-        valueFormatter: (params) => params.value?.toFixed(2),
+        headerName: "Success rate (%)",
+        children: scoreColumns(["acc", "alg", "bio", "gis", "ast"])
       }
     ],
-    isExternalFilterPresent: () => true,
-    doesExternalFilterPass: doesExternalFilterPass
+    defaultColDef: { minWidth: 90, wrapHeaderText: true, autoHeaderHeight: true },
+    rowHeight: 72,
+    groupHeaderHeight: 28,
+    animateRows: !reducedMotion.matches
   };
   const gridElementSeeact = document.querySelector("#leaderboard-seeact");
-  agGrid.createGrid(gridElementSeeact, gridOptionsSeeact);
+  const planningGridApi = agGrid.createGrid(gridElementSeeact, gridOptionsSeeact);
+  reducedMotion.addEventListener("change", (event) => {
+    document.gridApi.setGridOption("animateRows", !event.matches);
+    planningGridApi.setGridOption("animateRows", !event.matches);
+  });
 </script>
 
 </html>

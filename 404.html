@@ -1,19 +1,62 @@
-<!-- https://stackoverflow.com/questions/13446435/is-there-an-alternative-to-htaccess-for-github-pages -->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta charset=utf-8>
-    <title>Redirecting...</title>
-    <link rel=canonical href="https://cambrian-mllm.github.io">
-    <meta http-equiv=refresh content="1; url=https://cambrian-mllm.github.io">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Page not found | ScienceBoard</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            place-items: center;
+            background: #EAF2FB;
+            color: #2B4A6F;
+            font-family: Charter, Georgia, serif;
+            line-height: 1.6;
+        }
+        main {
+            width: 100%;
+            max-width: 34rem;
+            padding: clamp(24px, 6vw, 48px);
+            border: 1px solid #C7DBF0;
+            border-top: 4px solid #328F91;
+            border-radius: 12px;
+            background: #FFF;
+        }
+        .site-name { margin: 0 0 24px; }
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(1.75rem, 6vw, 2.5rem);
+            line-height: 1.2;
+        }
+        p { margin: 0 0 24px; }
+        a {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid #B58A36;
+            border-radius: 8px;
+            background: #FFF0CE;
+            color: #2B4A6F;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        a:hover { background: #FFE2A4; }
+        a:focus-visible { outline: 3px solid #2B4A6F; outline-offset: 4px; }
+    </style>
 </head>
 
 <body>
-    <h1>Redirecting...</h1>
-    <a href="https://cambrian-mllm.github.io">Click here if you are not redirected.</a>
-    <script>var n = location.href.replace("index.php?/", ""); if (n != location.href) location = n;</script>
+    <main>
+        <p class="site-name">ScienceBoard · 404</p>
+        <h1>Page not found</h1>
+        <p>The page you requested is unavailable.</p>
+        <a href="https://qiushisun.github.io/ScienceBoard-Home/">Back to ScienceBoard</a>
+    </main>
 </body>
 
 </html>

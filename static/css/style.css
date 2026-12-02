@@ -3,6 +3,7 @@ body {
 }
 
 .header-wrapper {
+    position: relative;
     /* max-width: 1200px; */
     /* background-color: #265073; */
 
@@ -115,20 +116,19 @@ body {
     font-size: 1.2rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 899px) {
   .header-container {
     padding: 16px;
     padding-top: 32px;
   }
 
   .header-content h1 {
-    font-size: 3em;
+    font-size: clamp(2.25rem, 10vw, 3rem);
     margin-bottom: 0.125em;
   }
   .header-content h2 {
-    font-size: 1.7em;
-    /* text no wrap */
-    white-space: nowrap;
+    font-size: clamp(1.35rem, 4.8vw, 1.7rem);
+    white-space: normal;
     margin-top: 0;
   }
 
@@ -138,7 +138,7 @@ body {
 
   .header-image {
     /* 80% */
-    max-width: 90%;
+    max-width: min(100%, 640px);
     /* center */
     margin-left: auto;
     margin-right: auto;
@@ -191,7 +191,7 @@ body {
 }
 
 /* Styles for larger screens using a media query */
-@media (min-width: 600px) {
+@media (min-width: 900px) {
   .header-container {
     display: flex; /* Use flexbox for positioning on larger screens */
     justify-content: space-between; /* Space between the content and image */
@@ -378,11 +378,6 @@ d-article d-contents nav > ul > li > a:hover {
 .sidebar {
   position: sticky;
 }
-
-d-article section{
-  margin: 0 !important;
-}
-
 
 .video-container {
   position: relative;
